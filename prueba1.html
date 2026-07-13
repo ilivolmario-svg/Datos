@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página compartida</title>
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#000,#1a1a2e);
+    color:white;
+}
+
+.container {
+    background:#111827;
+    padding:35px;
+    border-radius:20px;
+    width:350px;
+    text-align:center;
+}
+
+.logo {
+    font-size:70px;
+    color:#00f2ea;
+}
+
+input, button {
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border-radius:10px;
+    box-sizing:border-box;
+}
+
+input {
+    background:#1f2937;
+    border:1px solid #555;
+    color:white;
+}
+
+button {
+    background:#00f2ea;
+    border:0;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#datos {
+    margin-top:20px;
+    background:#1f2937;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">♪ T</div>
+
+<h2>Datos compartidos</h2>
+
+<input id="usuario" placeholder="Usuario">
+
+<input id="clave" placeholder="Contraseña">
+
+<button onclick="guardar()">Guardar datos</button>
+
+
+<div id="datos">
+Esperando datos...
+</div>
+
+</div>
+
+
+<script type="module">
+
+import { initializeApp } 
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { 
+getDatabase,
+ref,
+set,
+onValue
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+const firebaseConfig = {
+apiKey: "AIzaSyB_RPmBcsoI4-g2io1XJ4GUM-tl4QTtcEo",
+authDomain: "std12-da859.firebaseapp.com",
+databaseURL: "https://std12-da859-default-rtdb.firebaseio.com",
+projectId: "std12-da859",
+storageBucket: "std12-da859.firebasestorage.app",
+messagingSenderId: "233977294586",
+appId: "1:233977294586:web:290618f795819585bb6343"
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+
+
+window.guardar = function(){
+
+let usuario = document.getElementById("usuario").value;
+let clave = document.getElementById("clave").value;
+
+
+set(ref(db,"datos/actual"),{
+
+usuario:usuario,
+clave:clave
+
+});
+
+
+};
+
+
+
+onValue(ref(db,"datos/actual"),(snapshot)=>{
+
+let datos=snapshot.val();
+
+
+if(datos){
+
+document.getElementById("datos").innerHTML=
+`
+Usuario: <b>${datos.usuario}</b><br>
+Contraseña: <b>${datos.clave}</b>
+`;
+
+}
+
+});
+
+
+</script>
+
+</body>
+</html>
